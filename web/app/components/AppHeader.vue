@@ -124,7 +124,7 @@ onBeforeUnmount(() => document.documentElement.classList.remove('overflow-hidden
         :class="isLeasing ? 'bg-steel' : 'bg-ink'"
       >
         <NuxtLink
-          v-for="item in nav"
+          v-for="item in [...nav, { to: localePath('/contacto'), label: t('nav.contact') }]"
           :key="item.to"
           :to="item.to"
           class="flex items-center border-b border-l-4 border-b-white/10 px-4 py-4 font-display text-2xl tracking-wide text-white"

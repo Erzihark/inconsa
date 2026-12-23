@@ -162,6 +162,10 @@ Detail pages must include the slug in the key (e.g. `project-${slug}`).
 - **Grids**: use `gridSpan(i, total)` with a 6-column `lg` grid. It never leaves a hole.
 - **Page parts**: `PageHeader` (title, lead, crumbs), `AppBreadcrumb` (visible + JSON-LD),
   `CtaBand`, `ProsePage`, `ScopeList`, `ClientWall`. `ImageGallery` uses a native `<dialog>`.
+- **CMS rich text**: use `<RichText :value>`, not the module's `SanityContent`, which pulls the
+  Sanity SDK (~57 kB brotli) into the page.
+- **Tall photo boxes**: pass `ratio` to `AppImage`. `sizes` describes only a width, so an
+  uncropped landscape photo looks blurry there.
 - **Red text** on light grounds is `text-danger-ink`; `danger` fails contrast there.
 - **Placeholder photos** (Unsplash, free license) seeded into Sanity via
   `studio/scripts/seed-placeholders.ts` (idempotent; only fills empty fields) so the

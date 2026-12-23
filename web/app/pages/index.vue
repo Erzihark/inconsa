@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ClientDoc, Figure, Project, Service } from '~/types/content'
-import { CLIENTS_QUERY, HOME_PHOTO_QUERY, HOME_PROJECTS_QUERY, SERVICES_QUERY } from '~/utils/queries'
+import { CLIENTS_QUERY, HOME_PHOTOS_QUERY, HOME_PROJECTS_QUERY, SERVICES_QUERY } from '~/utils/queries'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -10,9 +10,14 @@ const { data: settings } = useSiteSettings()
 const { data: projects } = useSanityData<Project[]>('home-projects', HOME_PROJECTS_QUERY)
 const { data: services } = useSanityData<Service[]>('services', SERVICES_QUERY)
 const { data: clients } = useSanityData<ClientDoc[]>('clients', CLIENTS_QUERY)
-const { data: photo } = useSanityData<Figure | null>('home-photo', HOME_PHOTO_QUERY)
+const heroImage = computed(() => settings.value?.heroImage ?? projects.value?.[0]?.coverImage ?? null)
+const { data: photos } = useSanityData<Figure[]>('home-photos', HOME_PHOTOS_QUERY)
+// A gallery photo that the page does not already show higher up.
+const photo = computed(() => {
+  const used = [heroImage.value, ...(projects.value ?? []).map((p) => p.coverImage)].map((i) => i?.asset?._ref)
+  return photos.value?.find((p) => !used.includes(p.asset?._ref)) ?? photos.value?.[0]
+})
 
-const heroImage = computed(() => projects.value?.[0]?.coverImage ?? null)
 const about = computed(() => loc(settings.value?.about))
 const years = new Date().getFullYear() - 2006
 
@@ -82,7 +87,7 @@ useSeoMeta({
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:py-28 md:grid-cols-2 md:gap-16">
         <div>
           <SectionHeading :title="t('home.aboutTitle')" class="mb-6" />
-          <div class="rich text-lg"><SanityContent :value="about" /></div>
+          <div class="rich text-lg"><RichText :value="about" /></div>
           <NuxtLink
             :to="localePath('/nosotros')"
             class="mt-2 inline-flex min-h-11 items-center font-subtitle font-bold underline decoration-accent decoration-4 underline-offset-8 hover:decoration-ink"

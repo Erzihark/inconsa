@@ -6,7 +6,7 @@
     "projects": "Projects",
     "clients": "Clients",
     "gallery": "Gallery",
-    "leasing": "Leasing",
+    "leasing": "Equipment rental",
     "contact": "Contact"
   },
   "actions": {
@@ -133,7 +133,7 @@
     "prefill": {
       "machine": "Hi, I'm interested in renting {subject}. Could you send me availability and a quote?",
       "machineCategory": "Hi, I'm interested in renting machinery from the {subject} category. Could you send me availability and a quote?",
-      "leasing": "Hi, I'm interested in your machinery leasing. Could you send me availability and rates?",
+      "leasing": "Hi, I'm interested in renting your machinery. Could you send me availability and rates?",
       "project": "Hi, I saw your \"{subject}\" project and I'd like to talk about a similar job.",
       "projects": "Hi, I went through your projects and I'd like to talk about a job I have in mind.",
       "service": "Hi, I'm interested in your {subject} service. Could you send me more information and a quote?",
@@ -160,7 +160,9 @@
     }
   },
   "leasing": {
-    "title": "Machinery leasing",
+    "ctaTitle": "Which machine do you need?",
+    "ctaText": "Tell us what equipment you need, where the site is and for how long. We will reply with availability and rates.",
+    "title": "Construction equipment rental",
     "intro": "We keep a broad fleet of construction machinery ready for your job site. Pick the category you need and request a quote.",
     "categories": "Machinery categories",
     "howItWorks": "How we rent",
@@ -218,6 +220,7 @@
     "empty": "We will publish photos of our works soon."
   },
   "about": {
+    "read": "Read in full",
     "lead": "A civil works and infrastructure construction company, established in Cancún in 2006.",
     "founded": "Founded",
     "base": "Based in",

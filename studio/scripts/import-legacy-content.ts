@@ -291,6 +291,19 @@ async function updateProjects() {
   }
 }
 
+/** "Proyectos" is also the menu name of the finished works. Only untouched titles change. */
+async function renameServices() {
+  const names: [id: string, from: string, es: string, en: string][] = [
+    ['service-projects', 'Proyectos', 'Proyectos de ingeniería', 'Engineering design'],
+    ['service-equipment', 'Renta de equipo', 'Renta de maquinaria', 'Equipment rental'],
+  ]
+  for (const [id, from, es, en] of names) {
+    if ((await client.fetch<string | null>(`*[_id == $id][0].title.es`, { id })) !== from || (await hasDraft(id))) continue
+    log('SET', `${id}: title "${es}" in place of "${from}"`)
+    if (WRITE) await client.patch(id).set({ 'title.es': es, 'title.en': en }).commit()
+  }
+}
+
 async function deleteDocs(ids: string[]) {
   for (const id of ids) {
     const doc = await client.fetch<{ label?: string; _type: string } | null>(
@@ -308,6 +321,7 @@ async function run() {
   await importClients()
   await importPhotos()
   await updateProjects()
+  await renameServices()
   if (has('--delete-tests')) await deleteDocs(TEST_DOCS)
   if (has('--delete-stock-gallery')) {
     await deleteDocs(await client.fetch<string[]>(`*[_type == "galleryImage" && _id match "galleryimg-ph-*"]._id`))

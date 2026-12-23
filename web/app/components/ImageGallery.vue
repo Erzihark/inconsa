@@ -68,6 +68,7 @@ const leadClass = computed(() => {
         <AppImage
           :source="img"
           alt=""
+          :ratio="i === 0 ? undefined : 1"
           :widths="i === 0 ? [400, 800, 1200] : [300, 600]"
           :sizes="i === 0 ? '(min-width: 1152px) 744px, 100vw' : '(min-width: 1152px) 368px, (min-width: 640px) 33vw, 50vw'"
           img-class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"

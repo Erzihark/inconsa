@@ -82,6 +82,7 @@ export interface Seo {
 export interface SiteSettings {
   companyName: string
   logo?: SanityImage
+  heroImage?: Figure
   about?: LocaleBlock
   founderMessage?: LocaleBlock
   qualityPolicy?: LocaleBlock

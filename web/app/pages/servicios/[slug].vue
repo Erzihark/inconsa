@@ -69,7 +69,7 @@ useSchemaOrg([
 
     <section class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:py-20 md:grid-cols-[3fr_2fr] md:gap-16">
       <div>
-        <div v-if="body?.length" class="rich text-lg"><SanityContent :value="body" /></div>
+        <div v-if="body?.length" class="rich text-lg"><RichText :value="body" /></div>
         <p v-else class="max-w-[62ch] font-body text-lg leading-relaxed text-ink/80">
           {{ t(`services.pages.${group}.body`) }}
         </p>

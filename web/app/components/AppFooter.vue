@@ -55,7 +55,9 @@ const link = 'inline-flex min-h-9 items-center hover:text-accent'
       </div>
 
       <div class="max-sm:col-span-2">
-        <h2 class="font-display text-xl tracking-wide text-white">{{ t('nav.contact') }}</h2>
+        <h2 class="font-display text-xl tracking-wide text-white">
+          <NuxtLink :to="localePath('/contacto')" class="hover:text-accent hover:underline">{{ t('nav.contact') }}</NuxtLink>
+        </h2>
         <address class="mt-3 not-italic">
           <p v-if="contact?.address" class="mb-2 max-w-xs leading-relaxed">{{ contact.address }}</p>
           <ul>

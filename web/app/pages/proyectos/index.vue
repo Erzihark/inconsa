@@ -69,6 +69,7 @@ useSeoMeta({ title: () => t('meta.projectsTitle'), description: () => t('meta.pr
           :key="p._id"
           :project="p"
           level="h2"
+          :wide="!gridSpan(i, filtered.length).endsWith('lg:col-span-2')"
           :class="gridSpan(i, filtered.length)"
         />
       </TransitionGroup>

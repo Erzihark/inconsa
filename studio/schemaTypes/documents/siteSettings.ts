@@ -34,6 +34,14 @@ export const siteSettings = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'heroImage',
+      title: 'Foto principal de la página de inicio',
+      type: 'figure',
+      group: 'company',
+      description:
+        'Foto horizontal de obra, de 2000 px de ancho o más. Si la dejas vacía, el sitio usa la portada del primer proyecto.',
+    }),
+    defineField({
       name: 'about',
       title: 'Acerca de la empresa',
       type: 'localeBlock',

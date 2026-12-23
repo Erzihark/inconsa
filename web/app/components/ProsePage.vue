@@ -13,7 +13,7 @@ const loc = useLocalized()
       :lead="lead"
     />
     <section class="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:pb-28">
-      <div v-if="loc(content)?.length" class="rich text-lg"><SanityContent :value="loc(content)" /></div>
+      <div v-if="loc(content)?.length" class="rich text-lg"><RichText :value="loc(content)" /></div>
       <p v-else class="font-subtitle text-lg text-ink/75">{{ t('error.emptyPage') }}</p>
     </section>
   </div>

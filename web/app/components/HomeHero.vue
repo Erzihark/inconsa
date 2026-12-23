@@ -28,7 +28,7 @@ const title = computed(() => {
     </div>
     <!-- Dark on the text side only, so the photo of the work stays visible. -->
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/60 md:bg-gradient-to-r md:from-ink md:via-ink/80 md:to-ink/20"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/35 md:bg-gradient-to-r md:from-ink md:via-ink/80 md:to-ink/20"
       aria-hidden="true"
     />
     <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/80 to-transparent" aria-hidden="true" />

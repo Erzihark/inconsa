@@ -6,7 +6,7 @@
     "projects": "Proyectos",
     "clients": "Clientes",
     "gallery": "Galería",
-    "leasing": "Arrendamiento",
+    "leasing": "Renta de maquinaria",
     "contact": "Contacto"
   },
   "actions": {
@@ -86,7 +86,7 @@
       "infrastructure": "Infraestructura",
       "urbanization": "Urbanización",
       "projects": "Proyectos de ingeniería",
-      "equipment": "Renta de equipo"
+      "equipment": "Renta de maquinaria"
     },
     "lead": "Cuatro líneas de trabajo para inmobiliarias, inversionistas y obra pública en Quintana Roo.",
     "viewService": "Ver servicio",
@@ -160,6 +160,8 @@
     }
   },
   "leasing": {
+    "ctaTitle": "¿Qué máquina necesitas?",
+    "ctaText": "Dinos qué equipo buscas, dónde está la obra y por cuánto tiempo. Te damos disponibilidad y tarifa.",
     "title": "Arrendamiento de maquinaria",
     "intro": "Contamos con una amplia flota de maquinaria de construcción lista para tu obra. Elige la categoría que necesitas y solicita una cotización.",
     "categories": "Categorías de maquinaria",
@@ -218,6 +220,7 @@
     "empty": "Pronto publicaremos fotos de nuestras obras."
   },
   "about": {
+    "read": "Leer completo",
     "lead": "Constructora de obra civil e infraestructura, constituida en Cancún en 2006.",
     "founded": "Fundación",
     "base": "Sede",

@@ -19,9 +19,9 @@ export const service = defineType({
       title: 'Descripción',
       type: 'localeText',
       description:
-        'Una o dos frases sobre el servicio. Es prácticamente todo el texto de la página "Servicios", así que sin ella la página queda vacía para Google.',
+        'Una o dos frases sobre el servicio. Aparece en la tarjeta de la página de inicio.',
       validation: requiredLocaleRule(
-        'Escribe la descripción en español. Es el contenido de la página "Servicios".',
+        'Escribe la descripción en español. Es el texto de la tarjeta en la página de inicio.',
       ),
     }),
     defineField({

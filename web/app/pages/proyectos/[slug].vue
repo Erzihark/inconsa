@@ -151,7 +151,7 @@ useSchemaOrg([
       <div>
         <template v-if="description?.length">
           <SectionHeading :title="t('projects.aboutProject')" class="mb-6" />
-          <div class="rich mb-14 text-lg"><SanityContent :value="description" /></div>
+          <div class="rich mb-14 text-lg"><RichText :value="description" /></div>
         </template>
         <template v-if="project.images?.length">
           <SectionHeading :title="t('projects.gallery')" class="mb-8" />

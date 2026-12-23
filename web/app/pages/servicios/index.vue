@@ -48,10 +48,7 @@ useSeoMeta({
           />
         </div>
         <div>
-          <p v-if="loc(s.description)" class="max-w-[60ch] font-body text-lg leading-relaxed text-ink/80">
-            {{ loc(s.description) }}
-          </p>
-          <ScopeList :items="scopeOf(s)" class="mt-6" />
+          <ScopeList :items="scopeOf(s)" class="text-lg" />
           <NuxtLink
             :to="localePath(servicePath(s.group))"
             class="group mt-6 inline-flex min-h-11 items-center gap-2 font-subtitle font-bold text-ink"

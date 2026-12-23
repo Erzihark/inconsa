@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PhArrowRight } from '@phosphor-icons/vue'
 import { SERVICE_ORDER, servicePath } from '~/utils/services'
 
 const { t } = useI18n()
@@ -21,7 +22,7 @@ useSeoMeta({ title: () => t('meta.aboutTitle'), description: () => t('meta.about
 
     <section class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:py-20 md:grid-cols-[3fr_2fr] md:gap-16">
       <div>
-        <div v-if="about?.length" class="rich text-lg"><SanityContent :value="about" /></div>
+        <div v-if="about?.length" class="rich text-lg"><RichText :value="about" /></div>
       </div>
       <dl class="self-start border-t-4 border-accent font-subtitle">
         <div class="border-b border-ink/15 py-4">
@@ -57,6 +58,15 @@ useSeoMeta({ title: () => t('meta.aboutTitle'), description: () => t('meta.about
             {{ m.title }}
           </h2>
           <p class="mt-3 max-w-[50ch] font-body leading-relaxed text-ink/80">{{ m.text }}</p>
+          <span class="mt-4 inline-flex items-center gap-2 font-subtitle text-sm font-bold text-ink">
+            {{ t('about.read') }}
+            <PhArrowRight
+              :size="16"
+              weight="bold"
+              aria-hidden="true"
+              class="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </span>
         </NuxtLink>
       </div>
     </section>

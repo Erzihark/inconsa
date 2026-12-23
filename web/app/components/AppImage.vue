@@ -7,6 +7,12 @@ const props = withDefaults(
     alt?: string
     sizes?: string
     widths?: number[]
+    /**
+     * Height / width of the box. The CDN then crops around the focal point.
+     * Set it for tall boxes: `sizes` only describes a width, so an uncropped
+     * landscape photo would be stretched to fill the height.
+     */
+    ratio?: number
     /** 1-100. Drop it for images that sit under a dark overlay. */
     quality?: number
     loading?: 'lazy' | 'eager'
@@ -40,8 +46,10 @@ const resolvedAlt = computed(() => {
   return loc((props.source as Figure | null | undefined)?.alt) || props.alt || ''
 })
 
-const urlFor = (w: number) =>
-  img(props.source!).width(w).auto('format').quality(props.quality).url()
+const urlFor = (w: number) => {
+  const url = img(props.source!).width(w).auto('format').quality(props.quality)
+  return (props.ratio ? url.height(Math.round(w * props.ratio)).fit('crop') : url).url()
+}
 
 const srcset = computed(() =>
   hasImage.value ? props.widths.map((w) => `${urlFor(w)} ${w}w`).join(', ') : '',
@@ -53,6 +61,7 @@ const fallbackSrc = computed(() =>
 // Sanity refs carry the pixel size (`image-<id>-1800x1200-jpg`). Emitting it as
 // width/height lets the browser reserve the box before the file arrives.
 const dimensions = computed(() => {
+  if (props.ratio) return { width: 1000, height: Math.round(1000 * props.ratio) }
   const size = props.source?.asset?._ref.match(/-(\d+)x(\d+)-/)
   if (!size) return {}
   const crop = props.source?.crop
@@ -64,6 +73,7 @@ const dimensions = computed(() => {
 
 // The focal point the editor sets in the Studio, honoured wherever CSS crops.
 const focalPoint = computed(() => {
+  if (props.ratio) return undefined
   const h = props.source?.hotspot
   if (h?.x == null || h?.y == null) return undefined
   const crop = props.source?.crop

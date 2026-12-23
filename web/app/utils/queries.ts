@@ -1,7 +1,7 @@
 /** GROQ queries. Images keep their raw asset refs so the URL builder can transform them. */
 
 export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0]{
-  companyName, logo, about, founderMessage, qualityPolicy, privacyPolicy,
+  companyName, logo, heroImage, about, founderMessage, qualityPolicy, privacyPolicy,
   contact, social,
   "cv": { "es": cv.es.asset->url, "en": cv.en.asset->url },
   defaultSeo
@@ -29,7 +29,7 @@ export const PROJECTS_BY_CATEGORY_QUERY = `*[_type == "project" && category == $
 }`
 
 // Photo for the home "who we are" block: the first one in the gallery.
-export const HOME_PHOTO_QUERY = `*[_type == "galleryImage"] | order(coalesce(order, 999) asc)[0].image`
+export const HOME_PHOTOS_QUERY = `*[_type == "galleryImage" && defined(image.asset)] | order(coalesce(order, 999) asc)[0...6].image`
 
 // `excerpt` flattens the portable-text description to plain text so the meta
 // description can fall back to the project's own prose instead of "title, location".
