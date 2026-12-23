@@ -14,8 +14,10 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
+      meta: [{ name: 'theme-color', content: '#020c34' }],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         // Every page renders at least one image from the Sanity CDN. Opening the
         // connection during HTML parse saves the DNS + TCP + TLS round trips
         // (~0.4s on mobile) that would otherwise delay the LCP image.
@@ -39,6 +41,9 @@ export default defineNuxtConfig({
     // Server-only (contact form email) — set via NUXT_* env vars.
     resendApiKey: '',
     contactToEmail: 'contacto@inconsa.mx',
+    // Resend only delivers to third parties from a verified domain. The default
+    // is its sandbox sender, which reaches nobody but the Resend account owner.
+    contactFromEmail: 'INCONSA Web <onboarding@resend.dev>',
     public: {
       siteUrl,
     },
@@ -59,10 +64,9 @@ export default defineNuxtConfig({
 
   // Sitemap: static routes are auto-discovered; CMS detail routes come from the
   // server source below (projects + machine categories, expanded per locale).
+  // No changefreq/priority: Google ignores both and only reads lastmod.
   sitemap: {
     sources: ['/api/__sitemap__/urls'],
-    // Home + key hubs get a higher default priority.
-    defaults: { changefreq: 'weekly', priority: 0.7 },
   },
 
   robots: {
@@ -73,10 +77,19 @@ export default defineNuxtConfig({
   // 301 redirects from the old site's URLs + ISR caching for the CMS-driven pages.
   routeRules: {
     // Cached SSR (Incremental Static Regeneration) — CMS edits appear within ~10 min.
-    '/**': { isr: 60 * 10 },
+    '/**': {
+      isr: 60 * 10,
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      },
+    },
     '/api/**': { isr: false },
     // Old → new URL migration (preserve SEO equity).
     '/acerca': { redirect: { to: '/nosotros', statusCode: 301 } },
+    '/empresa': { redirect: { to: '/nosotros', statusCode: 301 } },
     '/mensaje-de-nuestro-fundador': {
       redirect: { to: '/mensaje-del-fundador', statusCode: 301 },
     },

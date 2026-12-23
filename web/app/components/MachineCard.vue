@@ -1,66 +1,72 @@
 <script setup lang="ts">
 import type { Machine } from '~/types/content'
-defineProps<{ machine: Machine }>()
+const props = defineProps<{ machine: Machine }>()
 const loc = useLocalized()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const contactLink = useContactLink()
+
+const rate = computed(() => {
+  const r = props.machine.rental
+  if (!r?.hourly || !r.hourlyRate) return undefined
+  return new Intl.NumberFormat(locale.value === 'en' ? 'en-US' : 'es-MX', {
+    style: 'currency',
+    currency: 'MXN',
+    currencyDisplay: locale.value === 'en' ? 'code' : 'symbol',
+    maximumFractionDigits: 0,
+  }).format(r.hourlyRate)
+})
+const modes = computed(() =>
+  [
+    props.machine.rental?.hourly && t('leasing.byHour'),
+    props.machine.rental?.perProject && t('leasing.byProject'),
+  ].filter(Boolean),
+)
 </script>
 
 <template>
-  <div class="group flex flex-col overflow-hidden bg-steel-2 ring-1 ring-white/5">
+  <article class="flex h-full flex-col overflow-hidden bg-steel-2 ring-1 ring-white/10">
     <div class="relative aspect-[4/3] overflow-hidden bg-steel-3">
       <AppImage
         :source="machine.images?.[0]"
         :alt="loc(machine.name) || ''"
-        sizes="(min-width: 768px) 33vw, 100vw"
-        img-class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        :widths="[400, 640, 960]"
+        sizes="(min-width: 1152px) 368px, (min-width: 640px) 50vw, 100vw"
+        img-class="absolute inset-0 h-full w-full object-cover"
       />
-      <span
-        v-if="machine.rental?.hourly || machine.rental?.perProject"
-        class="absolute right-3 top-3 bg-machine px-2 py-1 font-subtitle text-xs font-semibold uppercase tracking-wide text-steel"
-      >
-        {{ t('leasing.available') }}
-      </span>
     </div>
 
-    <div class="flex flex-1 flex-col p-6">
-      <h3 class="font-display text-2xl tracking-wide text-white">{{ loc(machine.name) }}</h3>
-      <p v-if="loc(machine.description)" class="mt-1 font-subtitle text-sm text-white/55">
+    <div class="flex flex-1 flex-col p-6 font-subtitle">
+      <h2 class="font-display text-3xl leading-none text-white">{{ loc(machine.name) }}</h2>
+      <p v-if="loc(machine.description)" class="mt-2 leading-relaxed text-white/75">
         {{ loc(machine.description) }}
       </p>
 
-      <ul v-if="machine.specs?.length" class="mt-4 space-y-1 font-subtitle text-sm">
-        <li
+      <dl v-if="machine.specs?.length" class="mt-4">
+        <div
           v-for="(s, i) in machine.specs"
           :key="i"
-          class="flex justify-between gap-3 border-b border-white/5 py-1.5"
+          class="flex justify-between gap-3 border-b border-white/10 py-2"
         >
-          <span class="text-white/45">{{ loc(s.label) }}</span>
-          <span class="text-white/80">{{ s.value }}</span>
-        </li>
-      </ul>
+          <dt class="text-white/70">{{ loc(s.label) }}</dt>
+          <dd class="tabular text-right font-bold text-white">{{ s.value }}</dd>
+        </div>
+      </dl>
 
-      <div class="mt-4 flex flex-wrap gap-2">
-        <span
-          v-if="machine.rental?.hourly"
-          class="bg-machine/15 px-2.5 py-1 font-subtitle text-xs font-semibold uppercase tracking-wide text-machine"
-        >
-          {{ t('leasing.byHour') }}
-          <template v-if="machine.rental.hourlyRate">
-            ${{ machine.rental.hourlyRate }} {{ t('leasing.perHour') }}</template
-          >
-        </span>
-        <span
-          v-if="machine.rental?.perProject"
-          class="bg-white/10 px-2.5 py-1 font-subtitle text-xs font-semibold uppercase tracking-wide text-white/80"
-        >
-          {{ t('leasing.byProject') }}
-        </span>
+      <p v-if="rate" class="mt-5 text-white/75">
+        <span class="tabular text-2xl font-bold text-white">{{ rate }}</span> {{ t('leasing.perHour') }}
+      </p>
+      <p v-if="modes.length" class="mt-4 text-white/75">
+        {{ t('leasing.rental') }}: <span class="font-bold text-white">{{ modes.join(', ') }}</span>
+      </p>
+      <p v-if="loc(machine.rental?.notes)" class="mt-1 text-sm leading-relaxed text-white/75">
+        {{ loc(machine.rental?.notes) }}
+      </p>
+
+      <div class="mt-auto pt-6">
+        <UiButton :to="contactLink('machine', loc(machine.name))" variant="machine" class="w-full">
+          {{ t('actions.requestQuote') }}
+        </UiButton>
       </div>
-
-      <UiButton :to="contactLink('machine', loc(machine.name))" variant="machine" class="mt-6 w-full">
-        {{ t('actions.requestQuote') }}
-      </UiButton>
     </div>
-  </div>
+  </article>
 </template>

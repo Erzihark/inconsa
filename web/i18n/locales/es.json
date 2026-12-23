@@ -13,55 +13,71 @@
     "downloadCv": "Descargar currículum",
     "viewProjects": "Ver proyectos",
     "requestQuote": "Solicitar cotización",
-    "send": "Enviar",
-    "readMore": "Leer más",
-    "backToProjects": "Volver a proyectos",
-    "viewProject": "Ver proyecto",
-    "backHome": "Volver al inicio"
+    "backHome": "Volver al inicio",
+    "allProjects": "Todos los proyectos",
+    "quoteShort": "Cotizar",
+    "call": "Llamar"
   },
   "a11y": {
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "mainNav": "Principal",
+    "language": "Idioma",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "quickContact": "Contacto rápido",
+    "breadcrumb": "Ruta de navegación",
+    "backToTop": "Volver arriba",
+    "enlarge": "Ampliar foto",
+    "close": "Cerrar",
+    "previous": "Foto anterior",
+    "next": "Foto siguiente"
   },
   "error": {
     "notFoundTitle": "Esta página no existe",
     "notFoundText": "La dirección que buscas cambió o nunca estuvo aquí. Desde el inicio puedes llegar a proyectos, servicios y contacto.",
     "genericTitle": "Algo falló de nuestro lado",
-    "genericText": "No pudimos cargar esta página. Vuelve a intentarlo en un momento o escríbenos y lo resolvemos."
+    "genericText": "No pudimos cargar esta página. Vuelve a intentarlo en un momento o escríbenos y lo resolvemos.",
+    "emptyPage": "Estamos preparando este contenido. Si lo necesitas ahora, escríbenos y te lo enviamos."
   },
   "projects": {
     "title": "Proyectos",
-    "subtitle": "Nuestra historia de trabajo",
     "filterAll": "Todos",
     "filterInProgress": "En progreso",
     "filterCompleted": "Terminados",
     "statusInProgress": "En progreso",
     "statusCompleted": "Terminado",
-    "empty": "No hay proyectos para mostrar.",
+    "empty": "No hay proyectos con este estatus por ahora.",
     "location": "Ubicación",
     "client": "Cliente",
     "date": "Fecha",
     "gallery": "Galería del proyecto",
-    "aboutProject": "Sobre el proyecto"
+    "aboutProject": "Sobre el proyecto",
+    "lead": "Plantas de tratamiento, urbanización de fraccionamientos y desarrollos inmobiliarios en Quintana Roo.",
+    "filterLabel": "Filtrar por estatus",
+    "status": "Estatus",
+    "service": "Servicio",
+    "related": "Otros proyectos"
   },
   "home": {
-    "heroEyebrow": "Constructora en Cancún desde 2006",
     "heroTitle": "Construimos infraestructura que perdura",
     "heroSubtitle": "Constructora en Cancún especializada en obra civil, urbanización e infraestructura desde 2006.",
     "featuredProjects": "Proyectos destacados",
-    "featuredProjectsEyebrow": "Nuestro trabajo",
     "ourServices": "Nuestros servicios",
-    "servicesEyebrow": "Lo que hacemos",
     "ourClients": "Nuestros clientes",
-    "clientsEyebrow": "Confían en nosotros",
-    "stats": {
-      "years": "Años de experiencia",
-      "projects": "Proyectos",
-      "completed": "Proyectos terminados",
-      "clients": "Clientes"
-    },
     "cta": {
       "title": "¿Tienes un proyecto en mente?",
       "text": "Cuéntanos qué necesitas y te damos una cotización sin compromiso."
+    },
+    "aboutTitle": "Quiénes somos",
+    "aboutLink": "Conoce a Grupo INCONSA",
+    "proof": {
+      "years": "años construyendo en Cancún",
+      "scopeTitle": "Del proyecto a la obra",
+      "scopeText": "Estudios, proyecto ejecutivo, construcción y renta de maquinaria.",
+      "regionTitle": "Cancún y la Riviera Maya",
+      "regionText": "Con sede en Cancún y obra en Quintana Roo.",
+      "sectorTitle": "Obra pública y privada",
+      "sectorText": "Plantas de tratamiento, fraccionamientos y desarrollos inmobiliarios."
     }
   },
   "services": {
@@ -69,21 +85,48 @@
     "groups": {
       "infrastructure": "Infraestructura",
       "urbanization": "Urbanización",
-      "projects": "Proyectos",
+      "projects": "Proyectos de ingeniería",
       "equipment": "Renta de equipo"
+    },
+    "lead": "Cuatro líneas de trabajo para inmobiliarias, inversionistas y obra pública en Quintana Roo.",
+    "viewService": "Ver servicio",
+    "scopeTitle": "Qué incluye",
+    "otherServices": "Otros servicios",
+    "relatedProjects": "Proyectos relacionados",
+    "pages": {
+      "infrastructure": {
+        "heading": "Infraestructura hidráulica, sanitaria y vial",
+        "lead": "Agua potable, drenaje sanitario, plantas de tratamiento, sistemas eléctricos y vialidades en Cancún y Quintana Roo.",
+        "body": "Construimos los servicios que un desarrollo necesita antes de poder habitarse: redes de agua potable, drenaje sanitario, tanques de agua, cárcamos y plantas de tratamiento. También ejecutamos sistemas eléctricos y vías de comunicación.",
+        "metaTitle": "Infraestructura en Cancún",
+        "metaDescription": "Agua potable, drenaje sanitario, plantas de tratamiento, cárcamos, sistemas eléctricos y vialidades. Obra de infraestructura en Cancún y Quintana Roo."
+      },
+      "urbanization": {
+        "heading": "Urbanización y edificación",
+        "lead": "Fraccionamientos, vivienda, hoteles, edificios comerciales y naves industriales en Cancún y la Riviera Maya.",
+        "body": "Tenemos amplia experiencia en urbanización de fraccionamientos, tanto de valor social como de alta plusvalía. Trabajamos para inmobiliarias e inversionistas, y también construimos hoteles, bodegas, edificios comerciales y vivienda residencial.",
+        "metaTitle": "Urbanización en Cancún",
+        "metaDescription": "Urbanización de fraccionamientos, vivienda, hoteles, edificios comerciales y naves industriales en Cancún y la Riviera Maya. Solicita una cotización."
+      },
+      "projects": {
+        "heading": "Proyectos de ingeniería",
+        "lead": "Anteproyecto, proyecto ejecutivo, estudios y diseño estructural para urbanización e infraestructura.",
+        "body": "Desarrollamos anteproyectos y proyectos de ingeniería para urbanización e infraestructura desde cualquier nivel de avance. Integramos los estudios previos, el análisis y diseño estructural y el peritaje.",
+        "metaTitle": "Proyecto ejecutivo e ingeniería",
+        "metaDescription": "Anteproyecto, proyecto ejecutivo, estudios topográficos y geohidrológicos, diseño estructural y peritaje para obra en Cancún y Quintana Roo."
+      }
     }
   },
   "contact": {
     "title": "Contacto",
-    "subtitle": "Cuéntanos sobre tu proyecto",
-    "formTitle": "Envíanos un mensaje",
+    "formTitle": "Solicita tu cotización",
     "infoTitle": "Información de contacto",
     "name": "Nombre",
     "email": "Correo",
     "message": "Mensaje",
     "sending": "Enviando...",
-    "success": "Gracias, tu mensaje fue enviado.",
-    "error": "Ocurrió un error. Intenta de nuevo.",
+    "success": "Recibimos tu mensaje",
+    "error": "No pudimos enviar tu mensaje. Lo que escribiste sigue aquí: intenta de nuevo o llámanos al",
     "phone": "Teléfono",
     "address": "Dirección",
     "prefillNote": "Redactamos este mensaje según la página de la que vienes. Edítalo como quieras.",
@@ -99,42 +142,53 @@
       "clients": "Hola, me gustaría conocer más sobre su experiencia con clientes como el mío y solicitar una cotización.",
       "about": "Hola, conocí a Grupo INCONSA en su sitio y me gustaría platicar sobre un proyecto.",
       "general": "Hola, me gustaría solicitar una cotización para mi proyecto."
+    },
+    "lead": "Cuéntanos qué quieres construir o qué maquinaria necesitas. La cotización es sin compromiso.",
+    "submit": "Enviar solicitud",
+    "optional": "opcional",
+    "successText": "Te responderemos al correo que nos dejaste.",
+    "emailQuotes": "Cotizaciones",
+    "emailGeneral": "Correo general",
+    "openMap": "Cómo llegar",
+    "privacyNote": "Usamos tus datos solo para responder a tu solicitud. Consulta la",
+    "errors": {
+      "name": "Escribe tu nombre.",
+      "email": "Escribe tu correo para poder responderte.",
+      "emailFormat": "Revisa el correo. Debe verse así: nombre{'@'}empresa.com",
+      "phone": "El teléfono debe tener al menos 10 dígitos.",
+      "message": "Cuéntanos qué necesitas."
     }
   },
   "leasing": {
     "title": "Arrendamiento de maquinaria",
-    "subtitle": "Renta de maquinaria de construcción por hora o por proyecto.",
-    "eyebrow": "Maquinaria en renta",
     "intro": "Contamos con una amplia flota de maquinaria de construcción lista para tu obra. Elige la categoría que necesitas y solicita una cotización.",
-    "categories": "Categorías",
-    "categoriesSubtitle": "Explora nuestra flota por categoría",
+    "categories": "Categorías de maquinaria",
     "howItWorks": "Cómo rentamos",
     "byHour": "Por hora",
     "hourDesc": "Ideal para trabajos puntuales y de corta duración. Pagas solo por las horas de uso.",
     "byProject": "Por proyecto",
     "projectDesc": "Para obras completas. Tarifa acordada según el alcance y la duración del proyecto.",
     "viewMachines": "Ver maquinaria",
-    "machinesIn": "Maquinaria en",
-    "noMachines": "Pronto agregaremos maquinaria en esta categoría. Contáctanos para conocer la disponibilidad.",
+    "noMachines": "Aún no publicamos las máquinas de esta categoría. Escríbenos y te confirmamos disponibilidad y tarifa.",
     "rental": "Modalidad de renta",
-    "specs": "Especificaciones",
-    "available": "Disponible",
-    "unavailable": "No disponible",
-    "perHour": "/ hora",
-    "backToLeasing": "Volver a arrendamiento"
+    "perHour": "por hora",
+    "seeCategories": "Ver categorías",
+    "otherCategories": "Otras categorías"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
     "quality": "Política de calidad",
     "privacy": "Política de privacidad",
-    "founder": "Mensaje del fundador"
+    "founder": "Mensaje del fundador",
+    "company": "Empresa",
+    "tagline": "Obra civil, urbanización, infraestructura y renta de maquinaria en Cancún desde 2006."
   },
   "meta": {
     "homeTitle": "Constructora en Cancún, obra civil",
     "homeDescription": "Grupo INCONSA: constructora en Cancún especializada en obra civil, urbanización, infraestructura y renta de maquinaria desde 2006.",
     "projectsTitle": "Proyectos de obra civil e infraestructura",
     "projectsDescription": "Obras de urbanización, alcantarillado, agua potable y vialidades ejecutadas por Grupo INCONSA en Cancún y Quintana Roo.",
-    "servicesTitle": "Servicios de construcción",
+    "servicesTitle": "Servicios de construcción en Cancún",
     "servicesDescription": "Infraestructura, urbanización, proyecto ejecutivo y renta de maquinaria. Servicios de construcción para obra pública y privada en Cancún.",
     "clientsTitle": "Clientes y obras entregadas",
     "clientsDescription": "Desarrolladores, hoteles y dependencias públicas que han confiado sus obras a Grupo INCONSA en Cancún y la Riviera Maya.",
@@ -150,7 +204,25 @@
     "qualityDescription": "Nuestro compromiso con la calidad en cada obra: procesos, control y mejora continua en los proyectos de Grupo INCONSA.",
     "privacyTitle": "Política de privacidad",
     "privacyDescription": "Cómo Grupo INCONSA recopila, usa y protege los datos personales que compartes a través de este sitio y del formulario de contacto.",
-    "leasingTitle": "Arrendamiento de maquinaria",
+    "leasingTitle": "Renta de maquinaria en Cancún",
     "leasingDescription": "Renta de excavadoras, retroexcavadoras y zanjadoras por hora o por proyecto en Cancún y Quintana Roo. Solicita una cotización."
+  },
+  "clients": {
+    "lead": "Desarrolladoras, inmobiliarias y organismos de agua para los que hemos trabajado en Quintana Roo.",
+    "empty": "Pronto publicaremos nuestra lista de clientes."
+  },
+  "gallery": {
+    "lead": "Obra en proceso y terminada: infraestructura, urbanización y maquinaria.",
+    "filterLabel": "Filtrar por categoría",
+    "all": "Todas",
+    "empty": "Pronto publicaremos fotos de nuestras obras."
+  },
+  "about": {
+    "lead": "Constructora de obra civil e infraestructura, constituida en Cancún en 2006.",
+    "founded": "Fundación",
+    "base": "Sede",
+    "founderLead": "La forma de trabajar de Grupo INCONSA, en palabras de su fundador.",
+    "qualityLead": "Los compromisos que asumimos con cada cliente y en cada obra.",
+    "privacyLead": "Qué datos personales recopilamos, para qué los usamos y cómo ejercer tus derechos."
   }
 }

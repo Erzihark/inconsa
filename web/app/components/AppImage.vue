@@ -7,6 +7,8 @@ const props = withDefaults(
     alt?: string
     sizes?: string
     widths?: number[]
+    /** 1-100. Drop it for images that sit under a dark overlay. */
+    quality?: number
     loading?: 'lazy' | 'eager'
     /** Set 'high' on the hero/LCP image so it outranks the JS bundle. */
     fetchpriority?: 'high' | 'low' | 'auto'
@@ -15,6 +17,7 @@ const props = withDefaults(
   {
     sizes: '100vw',
     widths: () => [400, 800, 1200, 1600],
+    quality: 75,
     loading: 'lazy',
     fetchpriority: 'auto',
   },
@@ -37,21 +40,45 @@ const resolvedAlt = computed(() => {
   return loc((props.source as Figure | null | undefined)?.alt) || props.alt || ''
 })
 
+const urlFor = (w: number) =>
+  img(props.source!).width(w).auto('format').quality(props.quality).url()
+
 const srcset = computed(() =>
-  hasImage.value
-    ? props.widths
-        .map((w) => `${img(props.source!).width(w).auto('format').quality(75).url()} ${w}w`)
-        .join(', ')
-    : '',
+  hasImage.value ? props.widths.map((w) => `${urlFor(w)} ${w}w`).join(', ') : '',
 )
 const fallbackSrc = computed(() =>
-  hasImage.value ? img(props.source!).width(1200).auto('format').quality(75).url() : '',
+  hasImage.value ? urlFor(props.widths[props.widths.length - 1]!) : '',
 )
+
+// Sanity refs carry the pixel size (`image-<id>-1800x1200-jpg`). Emitting it as
+// width/height lets the browser reserve the box before the file arrives.
+const dimensions = computed(() => {
+  const size = props.source?.asset?._ref.match(/-(\d+)x(\d+)-/)
+  if (!size) return {}
+  const crop = props.source?.crop
+  return {
+    width: Math.round(Number(size[1]) * (1 - (crop?.left ?? 0) - (crop?.right ?? 0))),
+    height: Math.round(Number(size[2]) * (1 - (crop?.top ?? 0) - (crop?.bottom ?? 0))),
+  }
+})
+
+// The focal point the editor sets in the Studio, honoured wherever CSS crops.
+const focalPoint = computed(() => {
+  const h = props.source?.hotspot
+  if (h?.x == null || h?.y == null) return undefined
+  const crop = props.source?.crop
+  const within = (v: number, start = 0, end = 0) =>
+    Math.round(Math.min(1, Math.max(0, (v - start) / (1 - start - end))) * 100)
+  return {
+    objectPosition: `${within(h.x, crop?.left, crop?.right)}% ${within(h.y, crop?.top, crop?.bottom)}%`,
+  }
+})
 </script>
 
 <template>
   <img
     v-if="hasImage"
+    v-bind="dimensions"
     :src="fallbackSrc"
     :srcset="srcset"
     :sizes="sizes"
@@ -59,13 +86,16 @@ const fallbackSrc = computed(() =>
     :loading="loading"
     :fetchpriority="fetchpriority"
     :class="imgClass"
+    :style="focalPoint"
     decoding="async"
   />
+  <!-- No photo yet: a blueprint panel reads as intentional, an empty box does not. -->
   <div
     v-else
-    :class="['flex items-center justify-center bg-ink/5 text-ink/25', imgClass]"
+    :class="['relative flex items-center justify-center bg-ink-700 text-white', imgClass]"
     aria-hidden="true"
   >
-    <span class="font-display text-2xl tracking-widest">INCONSA</span>
+    <span class="absolute inset-0 bg-grid text-white/[0.08]" />
+    <span class="relative font-display text-2xl tracking-widest text-white/60">INCONSA</span>
   </div>
 </template>

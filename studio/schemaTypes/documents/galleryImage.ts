@@ -19,7 +19,8 @@ export const galleryImage = defineType({
       name: 'category',
       title: 'Categoría',
       type: 'string',
-      description: 'Etiqueta opcional para agrupar imágenes de la galería (ej. "Infraestructura").',
+      description: 'Los visitantes filtran la galería con esta lista.',
+      options: { list: ['Infraestructura', 'Urbanización', 'Proyectos', 'Renta de equipo'] },
     }),
     defineField({
       name: 'order',

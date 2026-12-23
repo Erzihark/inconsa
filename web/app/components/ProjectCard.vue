@@ -1,61 +1,43 @@
 <script setup lang="ts">
+import { PhMapPin } from '@phosphor-icons/vue'
 import type { Project } from '~/types/content'
-const props = defineProps<{ project: Project }>()
+const props = withDefaults(defineProps<{ project: Project; level?: 'h2' | 'h3' }>(), { level: 'h3' })
 const loc = useLocalized()
-const { t } = useI18n()
 const localePath = useLocalePath()
 const to = computed(() => localePath(`/proyectos/${props.project.slug?.current}`))
 </script>
 
 <template>
-  <NuxtLink
-    :to="to"
-    class="group relative block overflow-hidden bg-ink shadow-sm ring-1 ring-ink/5 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-ink/30"
-  >
-    <div class="relative aspect-[4/5] overflow-hidden sm:aspect-[3/4]">
+  <NuxtLink :to="to" class="group relative block overflow-hidden bg-ink">
+    <div class="relative aspect-[4/5] overflow-hidden sm:aspect-auto sm:h-[30rem]">
+      <!-- The title right below names the card, so the photo is decorative here. -->
       <AppImage
         :source="project.coverImage"
-        :alt="loc(project.title) || ''"
-        img-class="h-full w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-110"
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        alt=""
+        :widths="[400, 640, 960]"
+        img-class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        sizes="(min-width: 1152px) 368px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
-      <!-- permanent legibility gradient, deepens on hover -->
       <div
-        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent"
+        aria-hidden="true"
       />
       <div class="absolute left-4 top-4">
         <StatusBadge :status="project.status" />
       </div>
-      <!-- caption block over the image -->
       <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-        <h3
-          class="font-display text-3xl leading-none text-white transition-transform duration-500 group-hover:-translate-y-1"
-        >
+        <component :is="level" class="font-display text-3xl leading-none text-white sm:text-4xl">
           {{ loc(project.title) }}
-        </h3>
-        <p
-          v-if="project.location"
-          class="mt-2 flex items-center gap-1.5 font-subtitle text-sm text-white/70"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z" />
-            <circle cx="12" cy="10" r="2.5" />
-          </svg>
+        </component>
+        <p v-if="project.location" class="mt-2 flex items-center gap-1.5 font-subtitle text-white/85">
+          <PhMapPin :size="16" aria-hidden="true" />
           {{ project.location }}
         </p>
-        <!-- reveal-on-hover arrow line -->
-        <p
-          class="mt-3 flex items-center gap-2 font-subtitle text-xs font-bold uppercase tracking-[0.2em] text-accent opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100"
-        >
-          <span class="inline-block h-px w-6 bg-accent" aria-hidden="true" />
-          {{ t('actions.viewProject') }} →
-        </p>
+        <span
+          class="mt-4 block h-1 w-10 origin-left bg-accent transition-transform duration-300 group-hover:scale-x-[2.4]"
+          aria-hidden="true"
+        />
       </div>
-
-      <!-- yellow corner accent -->
-      <div
-        class="absolute bottom-0 right-0 h-0 w-0 border-b-[36px] border-l-[36px] border-b-accent border-l-transparent transition-all duration-300 group-hover:border-b-[56px] group-hover:border-l-[56px]"
-      />
     </div>
   </NuxtLink>
 </template>

@@ -18,8 +18,8 @@ export interface LocaleBlock {
 export interface SanityImage {
   _type?: 'image'
   asset?: { _ref: string; _type?: 'reference' }
-  hotspot?: unknown
-  crop?: unknown
+  hotspot?: { x?: number; y?: number }
+  crop?: { top?: number; bottom?: number; left?: number; right?: number }
 }
 export interface Figure extends SanityImage {
   alt?: LocaleString
@@ -40,6 +40,8 @@ export interface Project {
   images?: Figure[]
   featured?: boolean
   client?: { name: string } | string | null
+  /** Service line the work belongs to; links the project to its service page. */
+  category?: Service['group']
   seo?: Seo
   /** Portable-text description flattened to plain text, for meta descriptions. */
   excerpt?: LocaleString
@@ -51,6 +53,10 @@ export interface Service {
   description?: LocaleText
   group: 'infrastructure' | 'urbanization' | 'projects' | 'equipment'
   image?: Figure
+  /** Itemised scope; falls back to SERVICE_SCOPE in utils/services.ts. */
+  scope?: LocaleString[]
+  body?: LocaleBlock
+  seo?: Seo
 }
 
 export interface ClientDoc {
@@ -83,6 +89,7 @@ export interface SiteSettings {
   contact?: {
     address?: string
     phone?: string
+    whatsapp?: string
     emailContact?: string
     emailQuotes?: string
     mapUrl?: string

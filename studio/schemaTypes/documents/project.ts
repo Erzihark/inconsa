@@ -1,5 +1,6 @@
 import { defineType, defineField, defineArrayMember } from 'sanity'
 import { headingRules, slugRules } from '../seoRules'
+import { SERVICE_GROUPS } from '../serviceGroups'
 
 /**
  * A construction project — the core of the site's work showcase. Projects are
@@ -47,6 +48,14 @@ export const project = defineType({
       },
       initialValue: 'in-progress',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'category',
+      title: 'Tipo de servicio',
+      type: 'string',
+      group: 'content',
+      description: 'El proyecto aparece también en la página de este servicio.',
+      options: { list: SERVICE_GROUPS, layout: 'radio' },
     }),
     defineField({
       name: 'location',

@@ -11,7 +11,7 @@ withDefaults(
       <p
         v-if="eyebrow"
         class="reveal mb-3 flex items-center gap-3 font-subtitle text-sm font-semibold uppercase tracking-[0.2em]"
-        :class="[light ? 'text-accent' : 'text-danger', align === 'center' ? 'justify-center' : '']"
+        :class="[light ? 'text-accent' : 'text-danger-ink', align === 'center' ? 'justify-center' : '']"
       >
         <span class="grow-line inline-block h-0.5 w-10 bg-accent" aria-hidden="true" />
         {{ eyebrow }}

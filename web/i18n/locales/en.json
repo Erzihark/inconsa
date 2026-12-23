@@ -13,55 +13,71 @@
     "downloadCv": "Download résumé",
     "viewProjects": "View projects",
     "requestQuote": "Request a quote",
-    "send": "Send",
-    "readMore": "Read more",
-    "backToProjects": "Back to projects",
-    "viewProject": "View project",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "allProjects": "All projects",
+    "quoteShort": "Get a quote",
+    "call": "Call"
   },
   "a11y": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "mainNav": "Main",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "quickContact": "Quick contact",
+    "breadcrumb": "Breadcrumb",
+    "backToTop": "Back to top",
+    "enlarge": "Enlarge photo",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo"
   },
   "error": {
     "notFoundTitle": "This page does not exist",
     "notFoundText": "The address you followed moved or was never here. From the home page you can reach projects, services and contact.",
     "genericTitle": "Something failed on our end",
-    "genericText": "We could not load this page. Try again in a moment, or write to us and we will sort it out."
+    "genericText": "We could not load this page. Try again in a moment, or write to us and we will sort it out.",
+    "emptyPage": "We are preparing this content. If you need it now, write to us and we will send it to you."
   },
   "projects": {
     "title": "Projects",
-    "subtitle": "Our work history",
     "filterAll": "All",
     "filterInProgress": "In progress",
     "filterCompleted": "Completed",
     "statusInProgress": "In progress",
     "statusCompleted": "Completed",
-    "empty": "No projects to show.",
+    "empty": "No projects with this status right now.",
     "location": "Location",
     "client": "Client",
     "date": "Date",
     "gallery": "Project gallery",
-    "aboutProject": "About the project"
+    "aboutProject": "About the project",
+    "lead": "Treatment plants, urbanization of housing developments and real estate projects in Quintana Roo.",
+    "filterLabel": "Filter by status",
+    "status": "Status",
+    "service": "Service",
+    "related": "Other projects"
   },
   "home": {
-    "heroEyebrow": "Building in Cancún since 2006",
     "heroTitle": "We build infrastructure that lasts",
     "heroSubtitle": "A Cancún construction company specializing in civil works, urbanization and infrastructure since 2006.",
     "featuredProjects": "Featured projects",
-    "featuredProjectsEyebrow": "Our work",
     "ourServices": "Our services",
-    "servicesEyebrow": "What we do",
     "ourClients": "Our clients",
-    "clientsEyebrow": "They trust us",
-    "stats": {
-      "years": "Years of experience",
-      "projects": "Projects",
-      "completed": "Completed projects",
-      "clients": "Clients"
-    },
     "cta": {
       "title": "Have a project in mind?",
       "text": "Tell us what you need and we'll send you a no-obligation quote."
+    },
+    "aboutTitle": "Who we are",
+    "aboutLink": "About Grupo INCONSA",
+    "proof": {
+      "years": "years building in Cancún",
+      "scopeTitle": "From design to site",
+      "scopeText": "Surveys, detailed design, construction and machinery rental.",
+      "regionTitle": "Cancún and the Riviera Maya",
+      "regionText": "Based in Cancún, building across Quintana Roo.",
+      "sectorTitle": "Public and private works",
+      "sectorText": "Treatment plants, housing developments and real estate projects."
     }
   },
   "services": {
@@ -69,21 +85,48 @@
     "groups": {
       "infrastructure": "Infrastructure",
       "urbanization": "Urbanization",
-      "projects": "Projects",
+      "projects": "Engineering design",
       "equipment": "Equipment rental"
+    },
+    "lead": "Four lines of work for developers, investors and public agencies in Quintana Roo.",
+    "viewService": "View service",
+    "scopeTitle": "What it covers",
+    "otherServices": "Other services",
+    "relatedProjects": "Related projects",
+    "pages": {
+      "infrastructure": {
+        "heading": "Water, sanitation and road infrastructure",
+        "lead": "Drinking water, sanitary sewer, treatment plants, electrical systems and roads in Cancún and Quintana Roo.",
+        "body": "We build the services a development needs before anyone can live in it: drinking water networks, sanitary sewer, water tanks, pumping stations and treatment plants. We also build electrical systems and roads.",
+        "metaTitle": "Infrastructure works in Cancún",
+        "metaDescription": "Drinking water, sanitary sewer, treatment plants, pumping stations, electrical systems and roads. Infrastructure works in Cancún and Quintana Roo."
+      },
+      "urbanization": {
+        "heading": "Urbanization and building",
+        "lead": "Housing developments, hotels, commercial buildings and industrial facilities in Cancún and the Riviera Maya.",
+        "body": "We have broad experience urbanizing housing developments, from affordable to high-value. We work for developers and investors, and we also build hotels, warehouses, commercial buildings and residential housing.",
+        "metaTitle": "Land development in Cancún",
+        "metaDescription": "Urbanization of housing developments, homes, hotels, commercial and industrial buildings in Cancún and the Riviera Maya. Request a quote."
+      },
+      "projects": {
+        "heading": "Engineering design",
+        "lead": "Preliminary design, detailed design, surveys and structural engineering for urbanization and infrastructure.",
+        "body": "We develop preliminary and detailed engineering designs for urbanization and infrastructure from any stage of progress. We bring together the prior surveys, structural analysis and design, and expert appraisal.",
+        "metaTitle": "Engineering and detailed design",
+        "metaDescription": "Preliminary and detailed design, topographic and hydrogeological surveys, structural design and expert appraisal for works in Cancún."
+      }
     }
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Tell us about your project",
-    "formTitle": "Send us a message",
+    "formTitle": "Request your quote",
     "infoTitle": "Contact information",
     "name": "Name",
     "email": "Email",
     "message": "Message",
     "sending": "Sending...",
-    "success": "Thank you, your message was sent.",
-    "error": "Something went wrong. Please try again.",
+    "success": "We received your message",
+    "error": "We could not send your message. What you wrote is still here: try again or call us at",
     "phone": "Phone",
     "address": "Address",
     "prefillNote": "We drafted this message based on the page you came from. Edit it however you like.",
@@ -99,42 +142,53 @@
       "clients": "Hi, I'd like to know more about your experience with clients like me and request a quote.",
       "about": "Hi, I came across Grupo INCONSA on your site and I'd like to talk about a project.",
       "general": "Hi, I'd like to request a quote for my project."
+    },
+    "lead": "Tell us what you want to build or which machinery you need. Quotes carry no obligation.",
+    "submit": "Send request",
+    "optional": "optional",
+    "successText": "We will reply to the email address you gave us.",
+    "emailQuotes": "Quotes",
+    "emailGeneral": "General email",
+    "openMap": "Get directions",
+    "privacyNote": "We use your details only to answer your request. See our",
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter your email so we can reply.",
+      "emailFormat": "Check the email. It should look like name{'@'}company.com",
+      "phone": "The phone number needs at least 10 digits.",
+      "message": "Tell us what you need."
     }
   },
   "leasing": {
     "title": "Machinery leasing",
-    "subtitle": "Construction machinery rental by the hour or per project.",
-    "eyebrow": "Machinery for rent",
     "intro": "We keep a broad fleet of construction machinery ready for your job site. Pick the category you need and request a quote.",
-    "categories": "Categories",
-    "categoriesSubtitle": "Browse our fleet by category",
+    "categories": "Machinery categories",
     "howItWorks": "How we rent",
     "byHour": "By the hour",
     "hourDesc": "Ideal for short, specific jobs. You only pay for the hours you use.",
     "byProject": "Per project",
     "projectDesc": "For full jobs. Rate agreed based on the project's scope and duration.",
     "viewMachines": "View machines",
-    "machinesIn": "Machines in",
-    "noMachines": "We'll add machines to this category soon. Contact us for current availability.",
+    "noMachines": "We have not published the machines in this category yet. Write to us and we will confirm availability and rates.",
     "rental": "Rental options",
-    "specs": "Specifications",
-    "available": "Available",
-    "unavailable": "Unavailable",
-    "perHour": "/ hour",
-    "backToLeasing": "Back to leasing"
+    "perHour": "per hour",
+    "seeCategories": "See categories",
+    "otherCategories": "Other categories"
   },
   "footer": {
     "rights": "All rights reserved.",
     "quality": "Quality policy",
     "privacy": "Privacy policy",
-    "founder": "Founder's message"
+    "founder": "Founder's message",
+    "company": "Company",
+    "tagline": "Civil works, urbanization, infrastructure and machinery rental in Cancún since 2006."
   },
   "meta": {
     "homeTitle": "Construction company in Cancún",
     "homeDescription": "Grupo INCONSA: a Cancún construction company specializing in civil works, urbanization, infrastructure and machinery rental since 2006.",
     "projectsTitle": "Civil works and infrastructure projects",
     "projectsDescription": "Urbanization, sewerage, drinking water and roadworks delivered by Grupo INCONSA across Cancún and Quintana Roo.",
-    "servicesTitle": "Construction services",
+    "servicesTitle": "Construction services in Cancún",
     "servicesDescription": "Infrastructure, urbanization, detailed design and machinery rental. Construction services for public and private works in Cancún.",
     "clientsTitle": "Clients and delivered works",
     "clientsDescription": "Developers, hotels and public agencies that have trusted Grupo INCONSA with their works in Cancún and the Riviera Maya.",
@@ -150,7 +204,25 @@
     "qualityDescription": "Our commitment to quality on every job: process, control and continuous improvement across Grupo INCONSA projects.",
     "privacyTitle": "Privacy policy",
     "privacyDescription": "How Grupo INCONSA collects, uses and protects the personal data you share through this site and the contact form.",
-    "leasingTitle": "Machinery leasing",
+    "leasingTitle": "Machinery rental in Cancún",
     "leasingDescription": "Rent excavators, backhoes and trenchers by the hour or per project in Cancún and Quintana Roo. Request a quote."
+  },
+  "clients": {
+    "lead": "Developers, real estate companies and water agencies we have worked for in Quintana Roo.",
+    "empty": "We will publish our client list soon."
+  },
+  "gallery": {
+    "lead": "Work in progress and completed: infrastructure, urbanization and machinery.",
+    "filterLabel": "Filter by category",
+    "all": "All",
+    "empty": "We will publish photos of our works soon."
+  },
+  "about": {
+    "lead": "A civil works and infrastructure construction company, established in Cancún in 2006.",
+    "founded": "Founded",
+    "base": "Based in",
+    "founderLead": "How Grupo INCONSA works, in the words of its founder.",
+    "qualityLead": "The commitments we make to every client, on every job.",
+    "privacyLead": "What personal data we collect, what we use it for and how to exercise your rights."
   }
 }

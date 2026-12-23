@@ -1,5 +1,6 @@
-import { defineType, defineField } from 'sanity'
+import { defineType, defineField, defineArrayMember } from 'sanity'
 import { headingRules, requiredLocaleRule } from '../seoRules'
+import { SERVICE_GROUPS } from '../serviceGroups'
 
 /** A service the company offers, grouped into one of four categories. */
 export const service = defineType({
@@ -23,18 +24,28 @@ export const service = defineType({
         'Escribe la descripción en español. Es el contenido de la página "Servicios".',
       ),
     }),
+    defineField({
+      name: 'scope',
+      title: 'Qué incluye',
+      type: 'array',
+      description:
+        'Lista corta de trabajos, por ejemplo "Plantas de tratamiento". Si la dejas vacía, el sitio usa una lista estándar.',
+      of: [defineArrayMember({ type: 'localeString' })],
+    }),
+    defineField({
+      name: 'body',
+      title: 'Texto de la página del servicio',
+      type: 'localeBlock',
+      description:
+        'Texto largo de la página propia del servicio (/servicios/...). Explica qué haces, dónde y para quién. Renta de equipo no lo usa: su página es Arrendamiento.',
+    }),
     defineField({ name: 'image', title: 'Imagen', type: 'figure' }),
     defineField({
       name: 'group',
       title: 'Grupo',
       type: 'string',
       options: {
-        list: [
-          { title: 'Infraestructura', value: 'infrastructure' },
-          { title: 'Urbanización', value: 'urbanization' },
-          { title: 'Proyectos', value: 'projects' },
-          { title: 'Renta de equipo', value: 'equipment' },
-        ],
+        list: SERVICE_GROUPS,
         layout: 'radio',
       },
       validation: (Rule) => Rule.required(),
@@ -45,6 +56,7 @@ export const service = defineType({
       type: 'number',
       description: 'Los números más bajos aparecen primero.',
     }),
+    defineField({ name: 'seo', title: 'SEO', type: 'seo' }),
   ],
   orderings: [
     { title: 'Orden manual', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] },

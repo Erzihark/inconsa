@@ -21,6 +21,8 @@ export async function useSiteIdentity() {
   const { public: pub } = useRuntimeConfig()
   const img = useSanityImage()
   const siteUrl = (pub.siteUrl as string) || 'https://www.inconsa.mx'
+  const { t } = useI18n()
+  const { contact, phoneHref } = useSiteContact()
 
   const settings = useSiteSettings()
   await settings
@@ -31,6 +33,10 @@ export async function useSiteIdentity() {
     const sameAs = [s?.social?.facebook, s?.social?.instagram, s?.social?.linkedin].filter(
       Boolean,
     ) as string[]
+    // The CMS keeps the address as one line; schema.org wants the street alone.
+    const address = contact.value?.address || 'Calle Ceibo Lote 6, SM 23 MZ 51, CP 77500'
+    const street = address.split(/,?\s*C\.?P\.?\s*:?\s*\d{5}/i)[0]!.trim()
+    const postalCode = address.match(/\b\d{5}\b/)?.[0] ?? '77500'
     return [
       defineLocalBusiness({
         // GeneralContractor is a valid schema.org LocalBusiness subtype, and the
@@ -41,23 +47,23 @@ export async function useSiteIdentity() {
         // stops the incomplete typing from failing `tsc`.
         '@type': 'GeneralContractor' as never,
         'name': s?.companyName || 'Grupo INCONSA',
-        'description':
-          'Constructora en Cancún especializada en obra civil, urbanización e infraestructura desde 2006.',
+        'description': t('home.heroSubtitle'),
         'url': siteUrl,
         'logo': logoRef ? img(s!.logo!).width(400).url() : `${siteUrl}/og-default.jpg`,
         'image': `${siteUrl}/og-default.jpg`,
-        'telephone': s?.contact?.phone || undefined,
+        'telephone': phoneHref.value?.replace('tel:', ''),
         'email': s?.contact?.emailContact || undefined,
         'foundingDate': '2006',
         'address': {
           '@type': 'PostalAddress',
-          'streetAddress': s?.contact?.address || 'Calle Ceibo Lote 6, SM 23 MZ 51',
+          'streetAddress': street,
           'addressLocality': 'Cancún',
           'addressRegion': 'Quintana Roo',
-          'postalCode': '77500',
+          postalCode,
           'addressCountry': 'MX',
         },
-        'areaServed': 'Cancún, Quintana Roo, México',
+        ...(contact.value?.mapUrl ? { hasMap: contact.value.mapUrl } : {}),
+        'areaServed': { '@type': 'State', 'name': 'Quintana Roo' },
         // Omit rather than emit `sameAs: []` — an empty array is noise in the graph.
         ...(sameAs.length ? { sameAs } : {}),
       }),

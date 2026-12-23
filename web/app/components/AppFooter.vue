@@ -1,10 +1,13 @@
 <script setup lang="ts">
-const { t } = useI18n()
+import { PhArrowUp, PhFacebookLogo, PhInstagramLogo, PhLinkedinLogo } from '@phosphor-icons/vue'
+import { SERVICE_ORDER, servicePath } from '~/utils/services'
+
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const { data: settings } = useSiteSettings()
+const { settings, contact, phoneHref, whatsappHref } = useSiteContact()
 const year = new Date().getFullYear()
 
-import { PhFacebookLogo, PhInstagramLogo, PhLinkedinLogo } from '@phosphor-icons/vue'
+const cvUrl = computed(() => settings.value?.cv?.[locale.value] || settings.value?.cv?.es)
 
 const socials = computed(() => {
   const s = settings.value?.social
@@ -15,31 +18,27 @@ const socials = computed(() => {
   ].filter((x) => !!x.url)
 })
 
-function backToTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
+const company = computed(() => [
+  { to: '/nosotros', label: t('nav.about') },
+  { to: '/proyectos', label: t('nav.projects') },
+  { to: '/clientes', label: t('nav.clients') },
+  { to: '/galeria', label: t('nav.gallery') },
+  { to: '/mensaje-del-fundador', label: t('footer.founder') },
+  { to: '/politica-de-calidad', label: t('footer.quality') },
+])
+
+const link = 'inline-flex min-h-9 items-center hover:text-accent'
 </script>
 
 <template>
-  <footer class="relative mt-24 overflow-hidden bg-ink text-white/80">
-    <!-- hazard accent seam -->
-    <div class="bg-stripes h-2 w-full opacity-90" aria-hidden="true" />
+  <!-- Extra bottom room on phones: the action bar sits over the last strip. -->
+  <footer class="bg-ink pb-16 text-white/80 lg:pb-0">
+    <div class="bg-stripes h-2 w-full" aria-hidden="true" />
 
-    <!-- giant outlined wordmark -->
-    <div class="pointer-events-none select-none overflow-hidden" aria-hidden="true">
-      <p
-        class="text-stroke -mb-4 whitespace-nowrap text-center font-display text-[clamp(4rem,14vw,12rem)] leading-none tracking-widest text-white/[0.12]"
-      >
-        GRUPO INCONSA
-      </p>
-    </div>
-
-    <div class="relative mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-      <div>
-        <span class="font-display text-3xl tracking-widest text-white">INCONSA<span class="text-accent">.</span></span>
-        <p class="mt-3 font-subtitle text-sm leading-relaxed text-white/60">
-          {{ t('home.heroSubtitle') }}
-        </p>
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-16 font-subtitle lg:grid-cols-[1.3fr_1.3fr_1fr_1fr] lg:gap-x-10">
+      <div class="max-sm:col-span-2">
+        <p class="font-display text-3xl leading-none tracking-wide text-white">Grupo INCONSA</p>
+        <p class="mt-4 max-w-xs leading-relaxed text-white/70">{{ t('footer.tagline') }}</p>
         <div v-if="socials.length" class="mt-5 flex gap-2">
           <a
             v-for="s in socials"
@@ -48,74 +47,59 @@ function backToTop() {
             target="_blank"
             rel="noopener"
             :aria-label="s.label"
-            class="flex h-9 w-9 items-center justify-center bg-white/10 text-white/80 transition hover:-translate-y-0.5 hover:bg-accent hover:text-ink"
+            class="flex size-11 items-center justify-center bg-white/10 text-white hover:bg-accent hover:text-ink"
           >
-            <component :is="s.icon" :size="18" weight="fill" aria-hidden="true" />
+            <component :is="s.icon" :size="20" weight="fill" aria-hidden="true" />
           </a>
         </div>
       </div>
 
-      <div>
-        <h3 class="flex items-center gap-2 font-display text-xl tracking-wide text-white">
-          <span class="h-0.5 w-6 bg-accent" aria-hidden="true" />{{ t('nav.contact') }}
-        </h3>
-        <ul class="mt-4 space-y-2.5 font-subtitle text-sm">
-          <li v-if="settings?.contact?.address" class="leading-relaxed">{{ settings.contact.address }}</li>
-          <li v-if="settings?.contact?.phone">
-            <a :href="`tel:${settings.contact.phone}`" class="hover:text-accent">{{ settings.contact.phone }}</a>
-          </li>
-          <li v-if="settings?.contact?.emailContact">
-            <a :href="`mailto:${settings.contact.emailContact}`" class="hover:text-accent">
-              {{ settings.contact.emailContact }}
-            </a>
-          </li>
-          <li v-if="settings?.contact?.emailQuotes">
-            <a :href="`mailto:${settings.contact.emailQuotes}`" class="hover:text-accent">
-              {{ settings.contact.emailQuotes }}
-            </a>
-          </li>
-        </ul>
+      <div class="max-sm:col-span-2">
+        <h2 class="font-display text-xl tracking-wide text-white">{{ t('nav.contact') }}</h2>
+        <address class="mt-3 not-italic">
+          <p v-if="contact?.address" class="mb-2 max-w-xs leading-relaxed">{{ contact.address }}</p>
+          <ul>
+            <li v-if="phoneHref"><a :href="phoneHref" :class="link">{{ contact?.phone }}</a></li>
+            <li v-if="whatsappHref">
+              <a :href="whatsappHref" target="_blank" rel="noopener" :class="link">WhatsApp</a>
+            </li>
+            <li v-if="contact?.emailContact">
+              <a :href="`mailto:${contact.emailContact}`" :class="link">{{ contact.emailContact }}</a>
+            </li>
+            <li v-if="contact?.emailQuotes">
+              <a :href="`mailto:${contact.emailQuotes}`" :class="link">{{ contact.emailQuotes }}</a>
+            </li>
+          </ul>
+        </address>
       </div>
 
-      <div>
-        <h3 class="flex items-center gap-2 font-display text-xl tracking-wide text-white">
-          <span class="h-0.5 w-6 bg-accent" aria-hidden="true" />{{ t('nav.services') }}
-        </h3>
-        <ul class="mt-4 space-y-2.5 font-subtitle text-sm">
-          <li><NuxtLink :to="localePath('/proyectos')" class="hover:text-accent">{{ t('nav.projects') }}</NuxtLink></li>
-          <li><NuxtLink :to="localePath('/servicios')" class="hover:text-accent">{{ t('nav.services') }}</NuxtLink></li>
-          <li><NuxtLink :to="localePath('/galeria')" class="hover:text-accent">{{ t('nav.gallery') }}</NuxtLink></li>
-          <li><NuxtLink :to="localePath('/arrendamiento')" class="hover:text-machine">{{ t('nav.leasing') }}</NuxtLink></li>
+      <nav :aria-label="t('nav.services')">
+        <h2 class="font-display text-xl tracking-wide text-white">{{ t('nav.services') }}</h2>
+        <ul class="mt-3">
+          <li v-for="g in SERVICE_ORDER" :key="g">
+            <NuxtLink :to="localePath(servicePath(g))" :class="link">{{ t(`services.groups.${g}`) }}</NuxtLink>
+          </li>
         </ul>
-      </div>
+      </nav>
 
-      <div>
-        <h3 class="flex items-center gap-2 font-display text-xl tracking-wide text-white">
-          <span class="h-0.5 w-6 bg-accent" aria-hidden="true" />{{ t('nav.about') }}
-        </h3>
-        <ul class="mt-4 space-y-2.5 font-subtitle text-sm">
-          <li><NuxtLink :to="localePath('/nosotros')" class="hover:text-accent">{{ t('nav.about') }}</NuxtLink></li>
-          <li><NuxtLink :to="localePath('/politica-de-calidad')" class="hover:text-accent">{{ t('footer.quality') }}</NuxtLink></li>
-          <li><NuxtLink :to="localePath('/politica-de-privacidad')" class="hover:text-accent">{{ t('footer.privacy') }}</NuxtLink></li>
-          <li><NuxtLink :to="localePath('/mensaje-del-fundador')" class="hover:text-accent">{{ t('footer.founder') }}</NuxtLink></li>
+      <nav :aria-label="t('footer.company')">
+        <h2 class="font-display text-xl tracking-wide text-white">{{ t('footer.company') }}</h2>
+        <ul class="mt-3">
+          <li v-for="item in company" :key="item.to">
+            <NuxtLink :to="localePath(item.to)" :class="link">{{ item.label }}</NuxtLink>
+          </li>
+          <li v-if="cvUrl"><a :href="cvUrl" :class="link">{{ t('actions.downloadCv') }}</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
 
     <div class="border-t border-white/10">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5">
-        <p class="font-subtitle text-xs text-white/50">
-          © {{ year }} {{ settings?.companyName || 'Grupo INCONSA' }}. {{ t('footer.rights') }}
-        </p>
-        <button
-          class="flex h-10 w-10 items-center justify-center bg-white/10 text-white transition hover:-translate-y-1 hover:bg-accent hover:text-ink"
-          aria-label="Back to top"
-          @click="backToTop"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 15l-6-6-6 6" />
-          </svg>
-        </button>
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-4 font-subtitle text-sm text-white/70">
+        <p>© {{ year }} {{ settings?.companyName || 'Grupo INCONSA' }}. {{ t('footer.rights') }}</p>
+        <NuxtLink :to="localePath('/politica-de-privacidad')" :class="link">{{ t('footer.privacy') }}</NuxtLink>
+        <a href="#main" class="inline-flex min-h-11 items-center gap-2 hover:text-accent sm:ml-auto">
+          {{ t('a11y.backToTop') }}<PhArrowUp :size="16" aria-hidden="true" />
+        </a>
       </div>
     </div>
   </footer>

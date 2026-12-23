@@ -12,6 +12,7 @@
   --color-ink-700: #16204a;
   --color-accent: #fed53f; /* yellow — primary accent */
   --color-danger: #db2525; /* red — small accent / alerts */
+  --color-danger-ink: #c81e1e; /* same red for text: 5.3:1 on the page background */
 
   /* Leasing theme — intentionally distinct: dark industrial steel + machine orange */
   --color-steel: #14171d;
@@ -69,8 +70,12 @@
     color: var(--color-ink);
   }
 
+  /* Two-tone ring: yellow alone is 1.3:1 on the light background. The navy inner
+   * ring carries it there, the yellow outer ring carries it on dark sections. */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
   }
 
   /* Form fields: consistent, branded focus treatment. */
@@ -84,7 +89,10 @@
   select:focus {
     outline: none;
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 45%, transparent);
+    box-shadow: 0 0 0 3px var(--color-accent);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--color-danger-ink) !important;
   }
 }
 
@@ -110,26 +118,22 @@
     );
   }
 
-  /* Outlined display type (big ghost words, marquee strips). */
-  .text-stroke {
-    -webkit-text-stroke: 1px currentColor;
-    color: transparent;
-  }
-
   /* Diagonal section edges — the "beam cut" signature of the design. */
+  .cut-b,
+  .cut-t,
+  .cut-join {
+    --cut: clamp(2rem, 5vw, 4.5rem);
+  }
   .cut-b {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - clamp(2rem, 5vw, 4.5rem)), 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%);
   }
   .cut-t {
-    clip-path: polygon(0 clamp(2rem, 5vw, 4.5rem), 100% 0, 100% 100%, 0 100%);
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
   }
-
-  /* Continuous marquees. */
-  .animate-marquee {
-    animation: marquee 32s linear infinite;
-  }
-  .animate-marquee-slow {
-    animation: marquee 60s linear infinite;
+  /* Pulls a .cut-t section up into the .cut-b above it. Same depth as the cut
+   * (plus 1px), so no sliver of page background shows between the two. */
+  .cut-join {
+    margin-top: calc(-1 * var(--cut) - 1px);
   }
 
   /* Slow push-in for hero imagery. */
@@ -154,7 +158,7 @@
     @apply mb-4 max-w-[65ch] list-decimal space-y-1 pl-5 text-ink/80;
   }
   .rich :where(a) {
-    @apply text-danger underline underline-offset-2 hover:opacity-80;
+    @apply text-danger-ink underline underline-offset-2 hover:opacity-80;
   }
   .rich :where(strong) {
     @apply font-semibold text-ink;
@@ -164,14 +168,6 @@
   }
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 @keyframes kenburns {
   from {
@@ -305,8 +301,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-slow,
   .kenburns {
     animation: none;
   }

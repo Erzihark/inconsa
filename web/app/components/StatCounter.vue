@@ -34,5 +34,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <span ref="el"><span class="tabular">{{ display }}</span>{{ suffix }}</span>
+  <!-- Screen readers get the final number, not the frames of the count. -->
+  <span ref="el">
+    <span class="sr-only">{{ to }}{{ suffix }}</span>
+    <span class="tabular" aria-hidden="true">{{ display }}{{ suffix }}</span>
+  </span>
 </template>

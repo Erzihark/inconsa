@@ -12,9 +12,11 @@ const { t } = useI18n()
       {{ t('a11y.skipToContent') }}
     </a>
     <AppHeader />
-    <main id="main" class="flex-1">
+    <!-- tabindex lets the skip link move focus here. -->
+    <main id="main" tabindex="-1" class="flex-1 shadow-none! outline-none!">
       <slot />
     </main>
     <AppFooter />
+    <MobileActionBar />
   </div>
 </template>

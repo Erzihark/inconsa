@@ -68,14 +68,13 @@ Feature branch → push → **PR** → merge. Never commit straight to `master`.
 
 ## Current status
 
-- ✅ Phases 0–4 all merged to `master` (PR #1).
-- ✅ Design v2 (professional polish pass) — on `feat/design-v2` (pushed): animation
-  system v2, fixed dark header, cinematic heroes, diagonal cuts, marquees, richer cards,
-  page transitions, favicon, and **placeholder photography seeded into Sanity**.
-- ✅ Phase 5 SEO + deploy prep (code-side) — on `feat/seo-deploy` (stacked on design-v2):
-  schema.org, dynamic sitemap, robots, 301s, ISR, OG, `DEPLOY.md` runbook.
-- Sanity live + seeded (incl. 5 machine categories, 10 placeholder photos); all pages
-  build (exit 0), render live data, and hydrate cleanly (0 console errors).
+- `master` has Phases 0-5, design v2, the performance pass and SEO + CMS enforcement.
+- `feat/site-audit` (2026-12-22): full audit and the fixes. Findings, status and launch
+  check are in **`docs/audit-2026-12.md`**. Read it before you plan new work.
+- The site is deployed at `inconsa.vercel.app` and is **noindex** there. `www.inconsa.mx`
+  still shows the old Squarespace site.
+- Waiting for the owner: run `studio/scripts/import-legacy-content.ts` (real texts, clients,
+  photos) before the Squarespace plan ends, Resend key + verified sender, DNS.
 
 ## SEO (Phase 5)
 
@@ -154,21 +153,33 @@ Detail pages must include the slug in the key (e.g. `project-${slug}`).
 
 - **Motion system** in `main.css`, all gated on `@media (scripting: enabled)` +
   `prefers-reduced-motion` (no hydration mismatch, crawlers see full content):
-  `.rise` (entrance), `.reveal/-left/-right/-scale` (scroll reveals w/ blur),
-  `.img-wipe` (panel wipe off images, `--wipe-color`), `.grow-line` (scaling rule),
-  `.cut-b/.cut-t` (diagonal section edges), `.text-stroke` (outlined display type),
-  `.bg-stripes` (hazard tape, `--stripe`), `.kenburns`, `.animate-marquee(-slow)`.
-  `Reveal.vue` toggles `.in-view` via IntersectionObserver (`variant` prop).
-- **Header**: fixed, transparent over heroes → solid on scroll (`useScrolled`),
-  yellow underline nav, switches to steel/orange on `/arrendamiento*` routes.
-- Cards: overlay titles on photos, ghost index numbers, corner accents/brackets,
-  hover lifts/zooms. `ImageGallery.vue` = lightbox + hover captions. Page transitions
-  via `app.pageTransition`. Favicon `web/public/favicon.svg`.
+  `.rise` (entrance), `.reveal/-left/-right/-scale` (scroll reveals), `.img-wipe`
+  (`--wipe-color`), `.cut-b/.cut-t/.cut-join` (diagonal edges, `--cut`), `.bg-stripes`
+  (hazard tape), `.kenburns`. No marquees. The LCP heading is never animated.
+- **Header**: fixed, transparent over heroes with a dark top fade, solid on scroll
+  (`useScrolled`), steel/orange on `/arrendamiento*`. The logo needs a white plate.
+- **Phones**: `MobileActionBar` (call, WhatsApp if set, quote) shows after the first screen.
+- **Grids**: use `gridSpan(i, total)` with a 6-column `lg` grid. It never leaves a hole.
+- **Page parts**: `PageHeader` (title, lead, crumbs), `AppBreadcrumb` (visible + JSON-LD),
+  `CtaBand`, `ProsePage`, `ScopeList`, `ClientWall`. `ImageGallery` uses a native `<dialog>`.
+- **Red text** on light grounds is `text-danger-ink`; `danger` fails contrast there.
 - **Placeholder photos** (Unsplash, free license) seeded into Sanity via
   `studio/scripts/seed-placeholders.ts` (idempotent; only fills empty fields) so the
   site looks finished — the client replaces them in the Studio. 10 assets named
   `ph-*.jpg`; projects have covers+galleries, categories have images, 8 standalone
   gallery docs (`galleryimg-ph-*`).
+
+## Services, errors and contact (2026-12)
+
+- Service pages: `/servicios/[slug]`. Slugs, order and fallback scope lists are in
+  `app/utils/services.ts`. `equipment` has no page there; it links to `/arrendamiento`.
+  `service.scope/body/seo` and `project.category` in the Studio extend them.
+- Detail pages call `assertFound(doc, error)`: 503 when the CMS fails, 404 only when the
+  document does not exist. ISR caches the answer, so do not mix them.
+- `/api/contact` answers 503 without `NUXT_RESEND_API_KEY` in production. It never says
+  "sent" for a lost message. Sender: `NUXT_CONTACT_FROM_EMAIL` on a verified domain.
+- vue-i18n reads `@` in a message as a link. Write `{'@'}`.
+- Phone and WhatsApp links come from `useSiteContact()`.
 
 ## Contact pre-fill (context-aware)
 
@@ -237,6 +248,11 @@ CV download wired in header/footer from `siteSettings.cv`.
   Added `studio/schemaTypes/seoRules.ts` so bad SEO cannot be published. See the
   "SEO audit + CMS enforcement" section.
 
+- 2026-12-22 — Full audit and fixes (`feat/site-audit`): service pages, breadcrumbs, new
+  header/footer/home, contact form that reports failure, phone action bar, native dialog
+  gallery, axe 0 violations, new Studio fields, import script for the old site's content.
+  See `docs/audit-2026-12.md`.
+
 ## Performance
 
 Measured with Lighthouse against `node .output/server/index.mjs` (mobile preset,
@@ -298,24 +314,9 @@ must have no empty trailing cell; max 2 consecutive image+text zigzag rows.
 separator and truncates everything after it. Use a comma; the ` | Grupo INCONSA` suffix
 comes from `titleTemplate` in `app.vue`.
 
-## Branch/PR state
-
-`master` = Phases 0–4 (PR #1 merged). `feat/design-v2` = design polish pass (pushed).
-`feat/seo-deploy` (stacked on design-v2) = Phase 5 SEO + deploy prep. Merge order:
-design-v2 → seo-deploy. The token can't open PRs — user opens them via compare links.
-
 ## Next steps
 
-- Merge `feat/design-v2`, then `feat/seo-deploy`.
-- Execute `DEPLOY.md`: Vercel deploy (root=`web/`) + env vars, DNS cutover, Resend key,
-  `sanity deploy` for the Studio, submit sitemap to GSC. (Sanity CORS for `www` is done.)
-- Client (Studio): replace placeholder photos with real INCONSA photos; delete the
-  `test-project` doc (it currently shows on the site + in the sitemap).
-
-## Next steps
-
-- Client (Studio): add project cover images, client logos, gallery photos, machine
-  photos/specs, and the CV PDF — all appear automatically.
-- Phase 5: SEO finalize (per-page schema.org, dynamic sitemap incl. slugs, 301s from old
-  URLs), Vercel deploy + env, ISR + Sanity revalidate webhook, DNS cutover.
-- Production: set NUXT_RESEND_API_KEY + verified sender for the contact form.
+- Merge `feat/site-audit`. The token cannot open PRs: the user opens them via compare links.
+- Do the "Before launch" table and the launch check in `docs/audit-2026-12.md`, with
+  `DEPLOY.md` for the steps. Deploy the Studio (`sanity deploy`) to show the new fields.
+- Client: project texts, machine photos and specs, CV PDF, English texts.

@@ -85,6 +85,17 @@ export const siteSettings = defineType({
           validation: (Rule) => Rule.required(),
         }),
         defineField({
+          name: 'whatsapp',
+          title: 'WhatsApp',
+          type: 'string',
+          description:
+            'Número con clave de país, por ejemplo "+52 998 123 4567". Si lo llenas, aparece un botón de WhatsApp en el sitio. Déjalo vacío si el número no usa WhatsApp.',
+          validation: (Rule) =>
+            Rule.custom((value: string | undefined) =>
+              !value || value.replace(/\D/g, '').length >= 10 ? true : 'Escribe el número completo, con clave de país.',
+            ),
+        }),
+        defineField({
           name: 'emailContact',
           title: 'Correo general',
           type: 'string',
